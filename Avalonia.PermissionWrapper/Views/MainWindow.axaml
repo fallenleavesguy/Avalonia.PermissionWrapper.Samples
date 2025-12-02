@@ -1,20 +1,71 @@
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:Avalonia.PermissionWrapper.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="Avalonia.PermissionWrapper.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="Avalonia.PermissionWrapper">
+<Window
+    Icon="/Assets/avalonia-logo.ico"
+    Title="Avalonia.PermissionWrapper"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="Avalonia.PermissionWrapper.Views.MainWindow"
+    x:DataType="vm:MainWindowViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="using:Avalonia.PermissionWrapper.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:views="using:Avalonia.PermissionWrapper.Views"
+    xmlns:vm="using:Avalonia.PermissionWrapper.ViewModels"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
+        <vm:MainWindowViewModel />
     </Design.DataContext>
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <StackPanel
+        HorizontalAlignment="Center"
+        Spacing="10"
+        VerticalAlignment="Center">
+        <TextBlock
+            FontSize="24"
+            FontWeight="Bold"
+            Text="{Binding Greeting}" />
+        <TextBlock FontStyle="Italic" Text="可在 PermissionService.cs 中修改角色" />
+
+        <!--  示例1: admin 或 developer 都可以看到  -->
+        <controls:PermissionWrapper Roles="admin,developer">
+            <DataTemplate>
+                <Button
+                    Background="Green"
+                    Content="管理员和开发者都可见的按钮"
+                    Foreground="White" />
+            </DataTemplate>
+        </controls:PermissionWrapper>
+
+        <!--  示例2: 仅 admin 可以看到（使用 DataTemplate 延迟实例化）  -->
+        <controls:PermissionWrapper Roles="admin">
+            <DataTemplate>
+                <views:TestUserControl />
+            </DataTemplate>
+        </controls:PermissionWrapper>
+
+        <!--  示例3: 仅 developer 可以看到  -->
+        <controls:PermissionWrapper Roles="developer">
+            <DataTemplate>
+                <Button
+                    Background="Blue"
+                    Content="仅开发者可见的按钮"
+                    Foreground="White" />
+            </DataTemplate>
+        </controls:PermissionWrapper>
+
+        <!--  示例4: 仅 guest 可以看到  -->
+        <controls:PermissionWrapper Roles="guest">
+            <DataTemplate>
+                <Button Background="Orange" Content="仅访客可见的按钮" />
+            </DataTemplate>
+        </controls:PermissionWrapper>
+
+        <TextBlock
+            FontSize="12"
+            Foreground="Gray"
+            Text="提示: 修改 PermissionService.CurrentRole 为 'admin' 可看到不同效果" />
+    </StackPanel>
 
 </Window>
