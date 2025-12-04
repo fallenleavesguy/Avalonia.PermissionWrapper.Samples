@@ -1,20 +1,51 @@
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:Avalonia.PermissionWrapper.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="Avalonia.PermissionWrapper.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="Avalonia.PermissionWrapper">
+<Window
+    Icon="/Assets/avalonia-logo.ico"
+    Title="Avalonia.PermissionWrapper"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="Avalonia.PermissionWrapper.Views.MainWindow"
+    x:DataType="vm:MainWindowViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:perm="using:Avalonia.PermissionWrapper.Permissions"
+    xmlns:vm="using:Avalonia.PermissionWrapper.ViewModels"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
+        <vm:MainWindowViewModel />
     </Design.DataContext>
 
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock
+            FontSize="20"
+            FontWeight="Bold"
+            Text="权限控制演示" />
+        <TextBlock Foreground="Gray" Text="有权限的按钮会显示，无权限的会隐藏" />
+
+        <Separator Margin="0,10" />
+
+        <!--  有 user.view 权限 - 会显示  -->
+        <Button Content="查看用户 (user.view)" perm:PermissionExtension.PermissionCode="user.view" />
+
+        <!--  有 user.add 权限 - 会显示  -->
+        <Button Content="添加用户 (user.add)" perm:PermissionExtension.PermissionCode="user.add" />
+
+        <!--  有 order.view 权限 - 会显示  -->
+        <Button Content="查看订单 (order.view)" perm:PermissionExtension.PermissionCode="order.view" />
+
+        <!--  没有 order.delete 权限 - 会隐藏  -->
+        <Button Content="删除订单 (order.delete) - 无权限，不显示" perm:PermissionExtension.PermissionCode="order.delete" />
+
+        <!--  有 report.export 权限 - 会显示  -->
+        <Button Content="导出报表 (report.export)" perm:PermissionExtension.PermissionCode="report.export" />
+
+        <!--  没有 admin.manage 权限 - 会隐藏  -->
+        <Button Content="管理员功能 (admin.manage) - 无权限，不显示" perm:PermissionExtension.PermissionCode="admin.manage" />
+
+        <Separator Margin="0,10" />
+        <TextBlock Foreground="Orange" Text="上面有 6 个按钮，但只有 4 个会显示（order.delete 和 admin.manage 无权限）" />
+    </StackPanel>
 
 </Window>
